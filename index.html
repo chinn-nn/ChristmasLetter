@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Holidays, Annie!</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            background-color: #FFF2B2;
+            font-family: Georgia, serif;
+            color: #514638;
+        }
+
+        .letter {
+            max-width: 550px;
+            margin: 20px auto;
+            padding: 35px 28px;
+            background-color: #FFFCF2;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            line-height: 1.8;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 25px;
+            font-weight: normal;
+            color: #9A7845;
+            margin-bottom: 30px;
+        }
+
+        p {
+            font-size: 15px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .signature {
+            margin-top: 30px;
+        }
+
+        .music-control {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        button {
+            background-color: #E8D28A;
+            color: #514638;
+            border: none;
+            border-radius: 20px;
+            padding: 10px 22px;
+            font-family: Georgia, serif;
+            font-size: 14px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="letter">
+
+        <h1>Happy Holidays, Annie!</h1>
+
+        <p>
+            It's not a confession, but rather a thank-you gift.
+            Anyway, please accept my gift as I try to accept our
+            current situation. Please don't return it or ask any
+            questions pa po. It's just my way of saying "thank you."
+            And please, it's just a friendly gift. I think you know
+            naman na yun, pero I'm sorry po if they tease you.
+            Hindi ko gustong mangyari yun.
+        </p>
+
+        <p>
+            If you don't like it, don't love it, or feel like it's
+            too much, please don't return it. Just simply throw it
+            away. I really don't mind at all, but please don't give
+            it to others. :))
+        </p>
+
+        <p>
+            I'm not asking for anything in exchange. I just hope
+            we're okay. Sorry again sa mga nangyari. But if ever
+            man na naiisip mo na may tampo ako sa'yo or kung ano
+            man, wala, okay? Sinusubukan ko lang talaga lumayo.
+        </p>
+
+        <p>
+            And by the way, everything I told you before was
+            genuine, especially what I wrote in the letter nung
+            birthday mo, kasi I really, really cared about you.
+        </p>
+
+        <p>
+            And another thing, naiintindihan ko kung ano yung
+            naramdaman mo nung gabing 'yun. Naiintindihan kita.
+        </p>
+
+        <p>
+            Anyway, happy holidays ulit! I'm still keeping my
+            promises, kung tanda mo pa hahaha.
+        </p>
+
+        <p>
+            Byebye, Nini. Don't forget to pray, okayy? Thank you.
+        </p>
+
+        <p class="signature">
+            —Kc :))
+        </p>
+
+        <div class="music-control">
+            <button id="musicButton" onclick="toggleMusic()">
+                Play Music ♫
+            </button>
+        </div>
+
+    </div>
+
+    <audio id="bgMusic" autoplay loop preload="auto">
+        <source src="Aninipot (feat. Bea Lorenzo).mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const music = document.getElementById("bgMusic");
+        const musicButton = document.getElementById("musicButton");
+
+        music.volume = 0.5;
+
+        async function startMusic() {
+            try {
+                await music.play();
+                musicButton.textContent = "Pause Music ♫";
+            } catch (error) {
+                musicButton.textContent = "Play Music ♫";
+            }
+        }
+
+        function toggleMusic() {
+            if (music.paused) {
+                music.play()
+                    .then(() => {
+                        musicButton.textContent = "Pause Music ♫";
+                    })
+                    .catch(() => {
+                        musicButton.textContent = "Play Music ♫";
+                    });
+            } else {
+                music.pause();
+                musicButton.textContent = "Play Music ♫";
+            }
+        }
+
+        window.addEventListener("load", startMusic);
+    </script>
+
+</body>
+</html>
