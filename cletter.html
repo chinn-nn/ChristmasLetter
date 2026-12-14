@@ -2,204 +2,210 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Holidays, Annie!</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Holidays, Annie!</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        body {
-            margin: 0;
-            padding: 30px 15px;
-            background-color: #FFF2B2;
-            font-family: Georgia, serif;
-            color: #514638;
-        }
+body {
+    margin: 0;
+    padding: 30px 15px;
+    background: #FFF2B2;
+    font-family: Georgia, serif;
+    color: #514638;
+}
 
-        .letter {
-            max-width: 550px;
-            margin: 20px auto;
-            padding: 35px 28px;
-            background-color: #FFFCF2;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-            line-height: 1.8;
-        }
+.letter {
+    display: none;
+    max-width: 550px;
+    margin: 20px auto;
+    padding: 35px 28px;
+    background: #FFFCF2;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    line-height: 1.8;
+}
 
-        h1 {
-            text-align: center;
-            font-size: 25px;
-            font-weight: normal;
-            color: #9A7845;
-            margin-bottom: 30px;
-        }
+h1 {
+    text-align: center;
+    font-size: 25px;
+    font-weight: normal;
+    color: #9A7845;
+    margin-bottom: 30px;
+}
 
-        p {
-            font-size: 15px;
-            margin-bottom: 20px;
-            text-align: left;
-        }
+p {
+    font-size: 15px;
+    margin-bottom: 20px;
+}
 
-        .signature {
-            margin-top: 30px;
-        }
+.signature {
+    margin-top: 30px;
+}
 
-        #startScreen {
-            position: fixed;
-            inset: 0;
-            background-color: #FFF2B2;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 25px;
-            z-index: 10;
-            cursor: pointer;
-        }
+#startScreen {
+    position: fixed;
+    inset: 0;
+    background: #FFF2B2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+    z-index: 10;
+}
 
-        #startScreen p {
-            color: #9A7845;
-            font-size: 19px;
-        }
+.openContent {
+    max-width: 350px;
+}
 
-        #musicButton {
-            display: block;
-            margin: 25px auto 0;
-            padding: 10px 22px;
-            background-color: #E8D28A;
-            color: #514638;
-            border: none;
-            border-radius: 20px;
-            font-family: Georgia, serif;
-            font-size: 14px;
-            cursor: pointer;
-        }
+.openContent h1 {
+    color: #9A7845;
+    font-size: 27px;
+    font-weight: normal;
+}
 
-        @media (max-width: 480px) {
-            .letter {
-                padding: 28px 22px;
-            }
+.openContent p {
+    color: #806A43;
+    font-size: 16px;
+}
 
-            h1 {
-                font-size: 22px;
-            }
+#openButton {
+    margin-top: 20px;
+    padding: 13px 28px;
+    border: none;
+    border-radius: 25px;
+    background: #E8D28A;
+    color: #514638;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    cursor: pointer;
+}
 
-            p {
-                font-size: 14px;
-            }
-        }
-    </style>
+#musicButton {
+    display: block;
+    margin: 25px auto 0;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 20px;
+    background: #E8D28A;
+    color: #514638;
+    font-family: Georgia, serif;
+    cursor: pointer;
+}
+
+@media (max-width: 480px) {
+    .letter {
+        padding: 28px 22px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    p {
+        font-size: 14px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <div id="startScreen">
-        <p>Tap anywhere to begin ♫</p>
+<div id="startScreen">
+    <div class="openContent">
+        <h1>A little something for you ♡</h1>
+        <p>A small gift for the holidays.</p>
+        <button id="openButton">Tap to open ♫</button>
     </div>
+</div>
 
-    <div class="letter">
+<div class="letter" id="letter">
 
-        <h1>Happy Holidays, Annie!</h1>
+    <h1>Happy Holidays, Annie!</h1>
 
-        <p>
-            It's not a confession, but rather a thank-you gift.
-            Anyway, please accept my gift as I try to accept our
-            current situation. Please don't return it or ask any
-            questions pa po. It's just my way of saying "thank you."
-            And please, it's just a friendly gift. I think you know
-            naman na yun, pero I'm sorry po if they tease you.
-            Hindi ko gustong mangyari yun.
-        </p>
+    <p>
+    It's not a confession, but rather a thank-you gift. Anyway, please accept my gift as I try to accept our current situation. Please don't return it or ask any questions pa po. It's just my way of saying "thank you." And please, it's just a friendly gift. I think you know naman na yun, pero I'm sorry po if they tease you. Hindi ko gustong mangyari yun.
+    </p>
 
-        <p>
-            If you don't like it, don't love it, or feel like it's
-            too much, please don't return it. Just simply throw it
-            away. I really don't mind at all, but please don't give
-            it to others. :))
-        </p>
+    <p>
+    If you don't like it, don't love it, or feel like it's too much, please don't return it. Just simply throw it away. I really don't mind at all, but please don't give it to others. :))
+    </p>
 
-        <p>
-            I'm not asking for anything in exchange. I just hope
-            we're okay. Sorry again sa mga nangyari. But if ever
-            man na naiisip mo na may tampo ako sa'yo or kung ano
-            man, wala, okay? Sinusubukan ko lang talaga lumayo.
-        </p>
+    <p>
+    I'm not asking for anything in exchange. I just hope we're okay. Sorry again sa mga nangyari. But if ever man na naiisip mo na may tampo ako sa'yo or kung ano man, wala, okay? Sinusubukan ko lang talaga lumayo.
+    </p>
 
-        <p>
-            And by the way, everything I told you before was
-            genuine, especially what I wrote in the letter nung
-            birthday mo, kasi I really, really cared about you.
-        </p>
+    <p>
+    And by the way, everything I told you before was genuine, especially what I wrote in the letter nung birthday mo, kasi I really, really cared about you.
+    </p>
 
-        <p>
-            And another thing, naiintindihan ko kung ano yung
-            naramdaman mo nung gabing 'yun. Naiintindihan kita.
-        </p>
+    <p>
+    And another thing, naiintindihan ko kung ano yung naramdaman mo nung gabing 'yun. Naiintindihan kita.
+    </p>
 
-        <p>
-            Anyway, happy holidays ulit! I'm still keeping my
-            promises, kung tanda mo pa hahaha.
-        </p>
+    <p>
+    Anyway, happy holidays ulit! I'm still keeping my promises, kung tanda mo pa hahaha.
+    </p>
 
-        <p>
-            Byebye, Nini. Don't forget to pray, okayy? Thank you.
-        </p>
+    <p>
+    Byebye, Nini. Don't forget to pray, okayy? Thank you.
+    </p>
 
-        <p class="signature">
-            —Kc :))
-        </p>
+    <p class="signature">—Kc :))</p>
 
-        <button id="musicButton">Play Music ♫</button>
+    <button id="musicButton">Pause Music ♫</button>
 
-    </div>
+</div>
 
-    <audio id="bgMusic" loop preload="auto">
-        <source src="Aninipot (feat. Bea Lorenzo).mp3"
-                type="audio/mpeg">
-    </audio>
+<audio id="bgMusic" loop preload="auto">
+    <source src="Aninipot (feat. Bea Lorenzo).mp3" type="audio/mpeg">
+</audio>
 
-    <script>
-        const music = document.getElementById("bgMusic");
-        const startScreen = document.getElementById("startScreen");
-        const musicButton = document.getElementById("musicButton");
+<script>
+const music = document.getElementById("bgMusic");
+const startScreen = document.getElementById("startScreen");
+const openButton = document.getElementById("openButton");
+const letter = document.getElementById("letter");
+const musicButton = document.getElementById("musicButton");
 
-        music.volume = 0.5;
+music.volume = 0.5;
 
-        function hideStartScreen() {
-            startScreen.style.display = "none";
+openButton.addEventListener("click", async function() {
+
+    letter.style.display = "block";
+    startScreen.style.display = "none";
+
+    try {
+        await music.play();
+        musicButton.textContent = "Pause Music ♫";
+    } catch (error) {
+        musicButton.textContent = "Play Music ♫";
+        alert("Please tap Play Music to start the song.");
+    }
+
+});
+
+musicButton.addEventListener("click", async function() {
+
+    if (music.paused) {
+        try {
+            await music.play();
+            musicButton.textContent = "Pause Music ♫";
+        } catch (error) {
+            musicButton.textContent = "Play Music ♫";
         }
+    } else {
+        music.pause();
+        musicButton.textContent = "Play Music ♫";
+    }
 
-        async function startMusic() {
-            try {
-                await music.play();
-                hideStartScreen();
-                musicButton.textContent = "Pause Music ♫";
-            } catch (error) {
-                startScreen.style.display = "flex";
-                musicButton.textContent = "Play Music ♫";
-            }
-        }
-
-        startScreen.addEventListener("click", async function() {
-            await startMusic();
-        });
-
-        musicButton.addEventListener("click", async function() {
-            if (music.paused) {
-                await startMusic();
-            } else {
-                music.pause();
-                musicButton.textContent = "Play Music ♫";
-            }
-        });
-
-        window.addEventListener("load", function() {
-            startMusic();
-        });
-    </script>
+});
+</script>
 
 </body>
 </html>
