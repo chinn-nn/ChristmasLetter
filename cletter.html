@@ -25,7 +25,7 @@
             padding: 35px 28px;
             background-color: #FFFCF2;
             border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
             line-height: 1.8;
         }
 
@@ -47,25 +47,58 @@
             margin-top: 30px;
         }
 
-        .music-control {
+        #startScreen {
+            position: fixed;
+            inset: 0;
+            background-color: #FFF2B2;
+            display: none;
+            align-items: center;
+            justify-content: center;
             text-align: center;
-            margin-top: 25px;
+            padding: 25px;
+            z-index: 10;
+            cursor: pointer;
         }
 
-        button {
+        #startScreen p {
+            color: #9A7845;
+            font-size: 19px;
+        }
+
+        #musicButton {
+            display: block;
+            margin: 25px auto 0;
+            padding: 10px 22px;
             background-color: #E8D28A;
             color: #514638;
             border: none;
             border-radius: 20px;
-            padding: 10px 22px;
             font-family: Georgia, serif;
             font-size: 14px;
             cursor: pointer;
+        }
+
+        @media (max-width: 480px) {
+            .letter {
+                padding: 28px 22px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            p {
+                font-size: 14px;
+            }
         }
     </style>
 </head>
 
 <body>
+
+    <div id="startScreen">
+        <p>Tap anywhere to begin ♫</p>
+    </div>
 
     <div class="letter">
 
@@ -119,49 +152,53 @@
             —Kc :))
         </p>
 
-        <div class="music-control">
-            <button id="musicButton" onclick="toggleMusic()">
-                Play Music ♫
-            </button>
-        </div>
+        <button id="musicButton">Play Music ♫</button>
 
     </div>
 
-    <audio id="bgMusic" autoplay loop preload="auto">
-        <source src="Aninipot (feat. Bea Lorenzo).mp3" type="audio/mpeg">
+    <audio id="bgMusic" loop preload="auto">
+        <source src="Aninipot (feat. Bea Lorenzo).mp3"
+                type="audio/mpeg">
     </audio>
 
     <script>
         const music = document.getElementById("bgMusic");
+        const startScreen = document.getElementById("startScreen");
         const musicButton = document.getElementById("musicButton");
 
         music.volume = 0.5;
 
+        function hideStartScreen() {
+            startScreen.style.display = "none";
+        }
+
         async function startMusic() {
             try {
                 await music.play();
+                hideStartScreen();
                 musicButton.textContent = "Pause Music ♫";
             } catch (error) {
+                startScreen.style.display = "flex";
                 musicButton.textContent = "Play Music ♫";
             }
         }
 
-        function toggleMusic() {
+        startScreen.addEventListener("click", async function() {
+            await startMusic();
+        });
+
+        musicButton.addEventListener("click", async function() {
             if (music.paused) {
-                music.play()
-                    .then(() => {
-                        musicButton.textContent = "Pause Music ♫";
-                    })
-                    .catch(() => {
-                        musicButton.textContent = "Play Music ♫";
-                    });
+                await startMusic();
             } else {
                 music.pause();
                 musicButton.textContent = "Play Music ♫";
             }
-        }
+        });
 
-        window.addEventListener("load", startMusic);
+        window.addEventListener("load", function() {
+            startMusic();
+        });
     </script>
 
 </body>
